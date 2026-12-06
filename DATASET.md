@@ -55,4 +55,16 @@ From the repository root, run `~/anaconda3/bin/python3 -m pipeline.wrangle_data 
 
 **Customer metrics** require a known customer ID. Lines with missing IDs remain eligible for overall sales and order metrics. Use the first observed paid purchase to classify customers within the workbook's coverage. Purchases before the workbook starts are unknown.
 
-The next phase is importing these CSVs into PostgreSQL and reconciling the imported totals against the script.
+## Import into PostgreSQL
+
+From the repository root, create a dedicated local database and apply the schema once. The import uses PostgreSQL 15 or newer to check that each CSV header matches the target columns.
+
+```sh
+createdb sales_analytics
+psql -X -d sales_analytics -v ON_ERROR_STOP=1 -f database/schema.sql
+psql -X -d sales_analytics -f database/import.sql
+```
+
+Run the last command again after regenerating the CSVs. It replaces the contents of the three project tables in one transaction. If any CSV fails to load, PostgreSQL rolls back the replacement.
+
+For the current workbook, the import should report 541,909 invoice lines, 19,959 orders, £9,758,809.99 in net sales, and 5,577,103 gross units sold.

@@ -1,0 +1,50 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #182b36;
+  background: #f2f6f7;
+}
+
+body { margin: 0; }
+main { max-width: 65rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 5vw, 2.75rem); }
+h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+section {
+  background: #fff;
+  border: 1px solid #d9e3e8;
+  border-radius: 1rem;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.chart { width: 100%; height: clamp(17rem, 45vw, 25rem); }
+.month-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
+.month-filters label { display: grid; gap: 0.25rem; font-size: 0.9rem; }
+.month-filters select { font: inherit; color: inherit; padding: 0.55rem; }
+.month-filters span { align-self: center; color: #415663; font-size: 0.9rem; }
+section + section { margin-top: 1.25rem; }
+.product-chart-scroll { overflow-x: auto; }
+.product-chart { min-width: 36rem; height: 26rem; }
+nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+a { color: #18665e; }
+nav [aria-current="page"] { color: #182b36; font-weight: 700; text-decoration: none; }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
+.data-table th, .data-table td { padding: 0.65rem 0.5rem; border-bottom: 1px solid #e0e7ed; }
+.data-table .numeric { text-align: right; white-space: nowrap; }
+.sort-header { color: inherit; background: transparent; padding: 0; font-weight: 700; white-space: nowrap; }
+.sort-header span { color: #18665e; }
+.sort-header:hover { text-decoration: underline; }
+.customer-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.customer-filters label { display: grid; gap: 0.4rem; }
+.customer-filters input, .customer-filters select { font: inherit; padding: 0.55rem; }
+.pagination { display: flex; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+button:disabled { opacity: 0.5; cursor: default; }
+.note { color: #415663; margin-bottom: 0; font-size: 0.9rem; }
+button {
+  font: inherit;
+  background: #18665e;
+  color: #fff;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}

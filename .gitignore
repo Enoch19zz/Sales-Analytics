@@ -226,3 +226,4 @@ __marimo__/
 /data/raw/
 /data/cleaned/
 .DS_Store
+node_modules/
